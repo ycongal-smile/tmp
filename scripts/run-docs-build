@@ -118,7 +118,13 @@ for branch in 1.46 $(git branch --remote --contains "$first_sphinx_commit" --for
     git checkout $branch
     git reset --hard
     git clean -ffdx
-    git checkout origin/master releases.rst
+
+    if [ -e "${scriptdir}/docs-build-patches/bitbake/${branch}" ]; then
+        echo Adding patch for $branch
+        git am -3 "${scriptdir}/docs-build-patches/bitbake/${branch}/"000*
+    fi
+
+    git checkout origin/master releases.rst sphinx-static/switchers.js.in setversions.py
 
     (
         . $builddir/buildtools/environment-setup*
@@ -242,10 +248,6 @@ for branch in "$ypdocsbranch" dunfell $(git branch --remote --contains "$first_s
     git reset --hard
     git clean -ffdx
 done
-
-# Update bitbake switchers.js with the copy from master ypdocs
-cd $outputdir/bitbake
-find . -name switchers.js -exec cp $outputdir/current/_static/switchers.js {} \;
 
 if [ "$PUBLISH" -ne 0 ]; then
     cd $outputdir

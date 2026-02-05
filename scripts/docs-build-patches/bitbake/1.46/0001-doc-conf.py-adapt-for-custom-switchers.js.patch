@@ -1,0 +1,39 @@
+From 9ae0da4650aea70ed85982a5d5121238175e6f21 Mon Sep 17 00:00:00 2001
+From: Antonin Godard <antonin.godard@bootlin.com>
+Date: Thu, 5 Feb 2026 15:50:45 +0100
+Subject: [PATCH] doc/conf.py: adapt for custom switchers.js
+
+Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+---
+ doc/conf.py | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/doc/conf.py b/doc/conf.py
+index fc2ee081119..4d066101a79 100644
+--- a/doc/conf.py
++++ b/doc/conf.py
+@@ -16,8 +16,12 @@
+ 
+ import sys
+ import datetime
++import os
+ 
+-current_version = "dev"
++sys.path.insert(0, os.path.abspath('.'))
++import setversions
++
++current_version = setversions.get_current_version()
+ 
+ # String used in sidebar
+ version = 'Version: ' + current_version
+@@ -26,6 +30,10 @@ if current_version == 'dev':
+ # Version seen in documentation_options.js and hence in js switchers code
+ release = current_version
+ 
++setversions.write_switchers_js("sphinx-static/switchers.js.in",
++                               "sphinx-static/switchers.js",
++                               current_version)
++
+ # -- Project information -----------------------------------------------------
+ 
+ project = 'Bitbake'
