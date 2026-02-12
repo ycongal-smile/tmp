@@ -1878,6 +1878,12 @@
             "revision" : "HEAD",
             "no-layer-add" : true
         },
+        "meta-yocto" : {
+            "url" : "ssh://git@push.yoctoproject.org/meta-yocto",
+            "branch" : "master",
+            "revision" : "HEAD",
+            "no-layer-add" : true
+        },
         "meta-mingw" : {
             "url" : "ssh://git@push.yoctoproject.org/meta-mingw",
             "branch" : "master",
