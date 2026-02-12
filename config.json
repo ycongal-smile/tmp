@@ -665,7 +665,7 @@
                 "shortname": "Build for rb3gen2-core-kit",
                 "DISTRO": "poky-altcfg",
                 "MACHINE": "rb3gen2-core-kit",
-                "BBTARGETS": "core-image-base"
+                "BBTARGETS": "core-image-base core-image-weston"
             }
         },
         "meta-agl-core" : {
