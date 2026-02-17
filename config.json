@@ -1598,7 +1598,7 @@
                 "DL_DIR = '${TOPDIR}/downloads'",
                 "INHERIT += 'buildhistory'",
                 "LICENSE_FLAGS_ACCEPTED = 'commercial'",
-                "DISTRO_FEATURES:append:libc-glibc = ' systemd usrmerge'",
+                "INIT_MANAGER:libc-glibc = 'systemd'",
                 "DISTRO_FEATURES:append = ' pam'"
             ],
             "step1" : {
