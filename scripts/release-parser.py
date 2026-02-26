@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
 
-import subprocess
-import re
 import json
-import os, sys
+import re
+import semver
+import sys
+
 from git import Repo
-import semver
-from collections import defaultdict
-import datetime
-import semver
 
 GIT_REPO = sys.argv[1]
 
