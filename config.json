@@ -500,8 +500,6 @@
             "DISTRO" : "",
             "BBSETUP_CONFIG" : ["oe-nodistro-master", "nodistro"],
             "extravars" : [
-                "INHERIT += 'uninative'",
-                "require conf/distro/include/yocto-uninative.inc",
                 "BB_SIGNATURE_HANDLER = 'OEEquivHash'"
             ],
             "step1" : {
