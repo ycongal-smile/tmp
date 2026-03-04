@@ -173,7 +173,6 @@ ypdocsbranch=$(git symbolic-ref -q --short HEAD || git rev-parse HEAD)
 
 git checkout origin/master set_versions.py
 cp "$builddir"/releases.json "$ypdocs"/
-#latest_tag=$(git tag --contains "$first_sphinx_commit" --contains "$first_dunfell_sphinx_commit" --sort="version:refname" 'yocto-*' | tail -1 | sed 's/yocto-//')
 latest_tag=$(./set_versions.py getlatest)
 git reset --hard
 git clean -ffdx
