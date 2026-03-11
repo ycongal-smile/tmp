@@ -4,6 +4,15 @@
 #
 # check if vnc server is running, and if not, cleanup and restart
 #
+
+export DISPLAY=:1
+
+# EL10 servers and newer use xwfb-run instead of vnc. So go ahead and
+# exit if the display is available and working.
+if xterm -e true 2>/dev/null; then
+    exit 0
+fi
+
 grep ':170D' /proc/net/tcp > /dev/null
 if [ $? != 0 ]; then
     echo "Xvnc not running, attempting restart"
