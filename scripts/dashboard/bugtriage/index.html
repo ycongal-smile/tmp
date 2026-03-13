@@ -256,9 +256,9 @@
             <li><a href="#reopened-container">Reopened<span class="bug-count"></span></a></li>
             <li><a href="#abint-container">AB-INT<span class="bug-count"></span></a></li>
             <li><a href="#needinfo-container">Need Info<span class="bug-count"></span></a></li>
+            <li><a href="#oldmilestone-container">Wrong Milestone<span class="bug-count"></span></a></li>
             <li><a href="#inactivebugs-container">Old Bugs<span class="bug-count"></span></a></li>
             <li><a href="#inactivefeatures-container">Old Features<span class="bug-count"></span></a></li>
-            <li><a href="#oldmilestone-container">Wrong Milestone<span class="bug-count"></span></a></li>
             <li><a href="#newcomer-container">Newcomer<span class="bug-count"></span></a></li>
             <li><a href="#retest-container">Retest<span class="bug-count"></span></a></li>
           </ul>
@@ -363,6 +363,19 @@
           <div id="needinfo"></div>
         </section>
 
+        <section id="oldmilestone-container" class="table-container">
+          <span class="spread">
+            <span>
+              <h4>Wrong Milestone<span class="bug-count"></span><a class="reload-button" onclick="reloadTable('#oldmilestone');">Reload Bugs</a></h4>
+            </span>
+          </span>
+          <p>
+            All open bugs that are targetted for a milestone in the past: they
+            should be closed if fixed, or moved to a future milestone.
+          </p>
+          <div id="oldmilestone"></div>
+        </section>
+
         <section id="inactivebugs-container" class="table-container">
           <span class="spread">
             <span>
@@ -385,19 +398,6 @@
             All open enhancements that haven't been altered in two years.
           </p>
           <div id="inactivefeatures"></div>
-        </section>
-
-        <section id="oldmilestone-container" class="table-container">
-          <span class="spread">
-            <span>
-              <h4>Wrong Milestone<span class="bug-count"></span><a class="reload-button" onclick="reloadTable('#oldmilestone');">Reload Bugs</a></h4>
-            </span>
-          </span>
-          <p>
-            All open bugs that are targetted for a milestone in the past: they
-            should be closed if fixed, or moved to a future milestone.
-          </p>
-          <div id="oldmilestone"></div>
         </section>
 
         <section id="newcomer-container" class="table-container">
