@@ -564,7 +564,8 @@
     async function bugsByWhiteboard(table, keyword) {
       const params = new URLSearchParams({
         resolution: "---",
-        whiteboard: keyword,
+        status_whiteboard: keyword,
+        status_whiteboard_type: "substring",
       });
       const bugs = await searchBugs(table, params);
     }
@@ -579,7 +580,7 @@
 
     async function bugsByStatus(table, status) {
       const params = new URLSearchParams({
-        status: status
+        bug_status: status
       });
       const bugs = await searchBugs(table, params);
     }
