@@ -491,10 +491,11 @@
       navLink.innerText = `(${bugCount})`
     }
 
-    function populateTable(selector, bugs) {
+    function populateTable(selector, bugs, bzlink) {
       if (bugs.length === 0) {
         const p = document.createElement("p");
         p.innerHTML = "<em>No bugs found</em>.";
+        p.innerHTML += " " + bzlink.outerHTML;
         document.querySelector(selector).replaceChildren(p);
         appendBugCount(selector, 0)
         return;
@@ -525,7 +526,7 @@
       }
 
       const footer = table.appendChild(document.createElement("tfoot"));
-      footer.innerHTML = `<tr><td colspan="${fields.size}">${bugs.length} bug${bugs.length > 1 ? 's' : ''} found</td></tr>`;
+      footer.innerHTML = `<tr><td colspan="${fields.size}">${bugs.length} bug${bugs.length > 1 ? 's' : ''} found. ${bzlink.outerHTML}</td></tr>`;
 
       appendBugCount(selector, bugs.length)
 
@@ -546,6 +547,11 @@
       params.append("o0", "notregexp",)
       params.append("v0", `^(${ignoreProducts.map((s) => escapeRegExp(s)).join("|")})$`)
 
+      var bzlink = document.createElement("a");
+      var buglistURL = `${serverUrl}/buglist.cgi?${params}`;
+      bzlink.setAttribute("href", buglistURL);
+      bzlink.appendChild(document.createTextNode("View on Bugzilla"));
+
       try {
         const response = await fetch(`${serverUrl}/rest/bug?${params}`);
         if (!response.ok) {
@@ -553,7 +559,7 @@
         }
 
         const data = await response.json();
-        populateTable(selector, data.bugs);
+        populateTable(selector, data.bugs, bzlink);
       } catch (error) {
         console.error(`Failed to fetch bugs for ${selector}: ${error}`);
         alert("Error fetching bugs. Check the console for details.");
