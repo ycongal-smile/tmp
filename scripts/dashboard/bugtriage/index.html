@@ -541,12 +541,12 @@
       const reloadButton = container.querySelector('.reload-button')
       reloadButton.classList.toggle('spin')
 
-      try {
-        params.append("include_fields", Array.from(fields.keys()).join());
-        params.append("f0", "product",)
-        params.append("o0", "notregexp",)
-        params.append("v0", `^(${ignoreProducts.map((s) => escapeRegExp(s)).join("|")})$`)
+      params.append("include_fields", Array.from(fields.keys()).join());
+      params.append("f0", "product",)
+      params.append("o0", "notregexp",)
+      params.append("v0", `^(${ignoreProducts.map((s) => escapeRegExp(s)).join("|")})$`)
 
+      try {
         const response = await fetch(`${serverUrl}/rest/bug?${params}`);
         if (!response.ok) {
           throw new Error(`Failed to fetch: ${response.statusText}`);
