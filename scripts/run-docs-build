@@ -133,6 +133,7 @@ for branch in 1.46 $(git branch --remote --contains "$first_sphinx_commit" --for
     (
         . $builddir/buildtools/environment-setup*
         make clean
+        cp "$builddir"/releases.json "$bbdocs"/
         SPHINXOPTS="-j auto" make publish
     )
 
