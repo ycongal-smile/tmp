@@ -7,7 +7,10 @@ import sys
 
 from git import Repo
 
+# this is the repository where we fetch most of our tag data
 GIT_REPO = sys.argv[1]
+# the bitbake repository is used to associate bitbake versions to them
+BITBAKE_REPO = sys.argv[2]
 
 print(f"Reading tag information in {GIT_REPO}")
 
@@ -20,10 +23,40 @@ SUPPORTED_RELEASES = {
 CURRENT_ACTIVE_DEV_CODENAME = "Wrynose"
 CURRENT_ACTIVE_DEV_VERSION = "6.0"
 CURRENT_ACTIVE_DEV_MAINTAINER = "Richard Purdie <richard.purdie@linuxfoundation.org>"
+CURRENT_ACTIVE_DEV_BITBAKE_MAPPING = "2.18"
 CURRENT_STABLE_BRANCH = "5.3"
 CURRENT_STABLE_MAINTAINER = "Yoann Congal <yoann.congal@smile.fr>"
 
 repo = Repo(GIT_REPO)
+bitbake_repo = Repo(BITBAKE_REPO)
+
+def get_bitbake_mapping(yocto_tag: str) -> str:
+    """
+    Get the bitbake mapping for a yocto project tag ("yocto-X.Y").
+    If the tag does not exist in bitbake, return an empty string.
+    For any tag lower than yocto-3.1 there were no bitbake mappings, return an empty string.
+    """
+    if yocto_tag not in bitbake_repo.tags:
+        return ""
+
+    semver_tag = yocto_tag.replace("yocto-", "")
+    try:
+        semver_tag = semver.VersionInfo.parse(semver_tag)
+    except ValueError:
+        semver_tag = semver.VersionInfo.parse(semver_tag + ".0")
+
+    if semver_tag < semver.VersionInfo(major=3, minor=1, patch=0):
+        return ""
+
+    branches = bitbake_repo.git.branch(
+        "--remotes",
+        "--sort=version:refname",
+        "--contains", yocto_tag,
+        "origin/*.*").splitlines()
+    if not branches:
+        return ""
+
+    return branches[0].strip().replace("origin/", "")
 
 def get_git_tags():
     tagmap = {}
@@ -92,6 +125,8 @@ def get_git_tags():
         status = SUPPORTED_RELEASES.get(branch, "EOL")
         maintainer = CURRENT_STABLE_MAINTAINER if branch in SUPPORTED_RELEASES else "N/A"
 
+        bitbake_mapping = get_bitbake_mapping(tags[0].name)
+
         # Create a dictionary for the series entry
         tag_dict = {
             "series_version": re.sub(r"[^\d\.]", "", tags[0].name),
@@ -103,7 +138,8 @@ def get_git_tags():
             "status": status,
             "download": download,
             "release_notes": release_notes,
-            "maintainer": maintainer
+            "maintainer": maintainer,
+            "bitbake_version": bitbake_mapping,
         }
         tag_list.append(tag_dict)
 
@@ -124,6 +160,7 @@ tags.append(
         "status": "Active Development",
         "download": "",
         "maintainer": CURRENT_ACTIVE_DEV_MAINTAINER,
+        "bitbake_version": CURRENT_ACTIVE_DEV_BITBAKE_MAPPING,
     }
 )
 
