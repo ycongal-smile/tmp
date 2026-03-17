@@ -98,7 +98,7 @@ tar --exclude=eclipse -xJf ${docbookarchive_localpath}
 $scriptdir/docs_add_banner.py
 
 # generate the releases.json in PWD
-$scriptdir/release-parser.py $ypdocs/..
+$scriptdir/release-parser.py "$ypdocs/.." "$bbdocs/.."
 cp releases.json "$builddir"
 
 cd $bbdocs
